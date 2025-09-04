@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    android:background="#000000">
+
+    <!-- Stream URL Input -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="8dp">
+
+        <EditText
+            android:id="@+id/urlEditText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="Enter stream URL (rtsp://, udp://, http://, rtp://...)"
+            android:inputType="textUri"
+            android:background="@android:color/white"
+            android:padding="12dp"
+            android:textColor="#000000"
+            android:textSize="14sp"/>
+
+        <Button
+            android:id="@+id/historyButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="History"
+            android:textColor="@android:color/white"
+            android:background="@drawable/button_background"
+            android:layout_marginStart="8dp"
+            android:padding="8dp"/>
+
+        <Button
+            android:id="@+id/playButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Play"
+            android:textColor="@android:color/white"
+            android:background="@drawable/button_background"
+            android:layout_marginStart="8dp"
+            android:padding="12dp"/>
+    </LinearLayout>
+
+    <!-- Control Buttons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="8dp"
+        android:gravity="center">
+
+        <Button
+            android:id="@+id/pauseButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Pause"
+            android:textColor="@android:color/white"
+            android:background="@drawable/button_background"
+            android:layout_marginEnd="8dp"
+            android:padding="8dp"
+            android:enabled="false"/>
+
+        <Button
+            android:id="@+id/stopButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Stop"
+            android:textColor="@android:color/white"
+            android:background="@drawable/button_background"
+            android:layout_marginEnd="8dp"
+            android:padding="8dp"
+            android:enabled="false"/>
+
+        <Button
+            android:id="@+id/muteButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Mute"
+            android:textColor="@android:color/white"
+            android:background="@drawable/button_background"
+            android:layout_marginEnd="8dp"
+            android:padding="8dp"
+            android:enabled="false"/>
+
+        <Button
+            android:id="@+id/infoButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Info"
+            android:textColor="@android:color/white"
+            android:background="@drawable/button_background"
+            android:padding="8dp"
+            android:enabled="false"/>
+    </LinearLayout>
+
+    <!-- Status Text -->
+    <TextView
+        android:id="@+id/statusTextView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Ready to stream"
+        android:textColor="@android:color/white"
+        android:textSize="12sp"
+        android:layout_marginBottom="8dp"
+        android:gravity="center"/>
+
+    <!-- PTZ Controls (initially hidden) -->
+    <LinearLayout
+        android:id="@+id/ptzControlsLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone"
+        android:layout_marginBottom="8dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="PTZ Controls"
+            android:textColor="@android:color/white"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="4dp"/>
+
+        <!-- Direction Controls -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_gravity="center"
+            android:layout_marginBottom="8dp">
+
+            <!-- Up Button -->
+            <Button
+                android:id="@+id/ptzUpButton"
+                android:layout_width="60dp"
+                android:layout_height="40dp"
+                android:text="↑"
+                android:textColor="@android:color/white"
+                android:background="@drawable/button_background"
+                android:layout_gravity="center"
+                android:layout_marginBottom="4dp"
+                android:padding="4dp"/>
+
+            <!-- Left, Center, Right -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_gravity="center">
+
+                <Button
+                    android:id="@+id/ptzLeftButton"
+                    android:layout_width="60dp"
+                    android:layout_height="40dp"
+                    android:text="←"
+                    android:textColor="@android:color/white"
+                    android:background="@drawable/button_background"
+                    android:layout_marginEnd="8dp"
+                    android:padding="4dp"/>
+
+                <Button
+                    android:id="@+id/ptzHomeButton"
+                    android:layout_width="60dp"
+                    android:layout_height="40dp"
+                    android:text="⌂"
+                    android:textColor="@android:color/white"
+                    android:background="@drawable/button_background"
+                    android:layout_marginEnd="8dp"
+                    android:padding="4dp"/>
+
+                <Button
+                    android:id="@+id/ptzRightButton"
+                    android:layout_width="60dp"
+                    android:layout_height="40dp"
+                    android:text="→"
+                    android:textColor="@android:color/white"
+                    android:background="@drawable/button_background"
+                    android:padding="4dp"/>
+            </LinearLayout>
+
+            <!-- Down Button -->
+            <Button
+                android:id="@+id/ptzDownButton"
+                android:layout_width="60dp"
+                android:layout_height="40dp"
+                android:text="↓"
+                android:textColor="@android:color/white"
+                android:background="@drawable/button_background"
+                android:layout_gravity="center"
+                android:layout_marginTop="4dp"
+                android:padding="4dp"/>
+        </LinearLayout>
+
+        <!-- Zoom Controls -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_gravity="center">
+
+            <Button
+                android:id="@+id/ptzZoomInButton"
+                android:layout_width="80dp"
+                android:layout_height="40dp"
+                android:text="Zoom +"
+                android:textColor="@android:color/white"
+                android:background="@drawable/button_background"
+                android:layout_marginEnd="8dp"
+                android:padding="4dp"
+                android:textSize="12sp"/>
+
+            <Button
+                android:id="@+id/ptzZoomOutButton"
+                android:layout_width="80dp"
+                android:layout_height="40dp"
+                android:text="Zoom -"
+                android:textColor="@android:color/white"
+                android:background="@drawable/button_background"
+                android:padding="4dp"
+                android:textSize="12sp"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Video Player View (ExoPlayer) -->
+    <androidx.media3.ui.PlayerView
+        android:id="@+id/playerView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#333333"
+        app:show_buffering="when_playing"
+        app:use_controller="false"
+        app:resize_mode="fit"/>
+
+    <!-- GStreamer Surface (hidden by default) -->
+    <SurfaceView
+        android:id="@+id/gstSurfaceView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#333333"
+        android:visibility="gone" />
+</LinearLayout>
